@@ -1,0 +1,14 @@
+# Cadence workspace backups (large raw simulation cruft)
+*.tar.gz
+
+# Local tooling settings
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+Thumbs.db

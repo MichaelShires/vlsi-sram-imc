@@ -1,0 +1,285 @@
+\documentclass[9pt,twocolumn]{IEEEtran}
+
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{array}
+\usepackage{balance}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{placeins}
+
+\captionsetup{font=footnotesize}
+\raggedbottom
+
+\newcommand{\placeholderfig}[3]{
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][1.05in][c]{0.88\columnwidth}{\centering #1}}
+\caption{#2}
+\label{#3}
+\end{figure}
+}
+
+\title{Modeling and Evaluating SRAM-based In-Memory Computing:\\
+Tradeoffs in 6T vs. 8T and Bit-Serial vs. Bit-Parallel Architectures}
+
+\author{
+William Colwell, Maiva Ndjiakou, Michael Shires\\
+ECE 6332: VLSI Design, University of Virginia
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The widening gap between processor throughput and memory bandwidth has renewed interest in in-memory computing (IMC), where arithmetic operations are executed directly inside memory arrays. SRAM-based IMC is attractive for edge artificial intelligence because it combines low latency, CMOS compatibility, and dense on-chip integration. This work explores SRAM IMC tradeoffs across two axes: bitcell topology,  6T versus 8T SRAM, and compute style, bit-serial versus bit-parallel multiply-accumulate. A 64\,KB SRAM macro with hierarchical subarrays, peripheral logic, and low-resolution analog-to-digital conversion was modeled. Results show that the 8T bit-serial architecture achieves the lowest energy per MAC at 13{,}687\,fJ, while 8T bit-parallel reduces latency to 3 cycles but consumes 39{,}076\,fJ due mainly to ADC overhead. Although 8T increases transistor count by approximately 33\%, its isolated read path is essential for robust multi-row IMC. Monte Carlo analysis of a 3-bit flash ADC demonstrates a worst-case 17.5$\sigma$ code separation. Overall, 8T bit-serial SRAM IMC is the preferred architecture for low-power edge inference.
+\end{abstract}
+
+\section{Introduction}
+
+The performance gap between logic and memory has grown steadily, creating the well-known \emph{memory wall}. While processor throughput has improved rapidly, memory bandwidth and latency have not scaled at the same rate. As a result, modern systems often spend significant energy moving data between memory and compute units rather than performing useful arithmetic.
+
+This issue is especially severe for machine learning workloads, where repeated multiply-accumulate (MAC) operations require frequent access to weights and activations. In edge AI devices, the memory wall is amplified by strict power, area, and latency constraints. In-memory computing (IMC) addresses this bottleneck by moving part of the computation into the memory array itself.
+
+SRAM is a strong candidate for IMC because it is fast, CMOS-compatible, and widely used in on-chip memory. By reusing SRAM wordlines, bitlines, and peripheral circuits, MAC operations can be mapped directly onto the memory structure. This project evaluates four key design questions: whether 6T or 8T SRAM is better suited for IMC, whether bit-serial or bit-parallel computation is more efficient, how subarray size impacts energy, and how ADC precision affects accuracy and overhead.
+
+\placeholderfig
+{Placeholder: fig0\_system\_architecture}
+{System-level SRAM IMC architecture. Inputs and weights are mapped into SRAM subarrays, bitline-domain accumulation performs the partial computation, and ADC or digital accumulation produces the final MAC result.}
+{fig:system}
+
+Figure~\ref{fig:system} summarizes the project-level architecture. Unlike a traditional processor-memory system, this approach reduces data movement by keeping operands close to the SRAM array during accumulation.
+
+\section{Literature Review}
+
+Prior SRAM IMC work has explored both analog and digital approaches. Yoshioka \emph{et al.} surveyed SRAM-based IMC circuits and highlighted tradeoffs among precision, energy efficiency, and scalability \cite{ref1}. Kushwaha \emph{et al.} demonstrated an analog C-2C ladder SRAM IMC architecture with high energy efficiency for CNN inference \cite{ref2}. However, analog IMC approaches often require calibration because they are sensitive to mismatch and non-linearity.
+
+Modified SRAM bitcells have also been proposed to improve reliability. Recent 8T SRAM IMC work supports multi-bit MAC and logic operations while improving stability through a dedicated read path \cite{ref3}. This is important because conventional 6T SRAM can suffer read disturb when multiple rows are activated simultaneously. Peripheral design is also critical: ADC energy can dominate total IMC energy, especially in bit-parallel architectures \cite{ref4}. StrongARM latch comparators remain common in flash ADCs because of their speed and compact implementation at lower resolutions \cite{ref5}.
+
+\section{Methodology}
+
+\subsection{SRAM Macro Organization}
+
+A 64\,KB SRAM macro was selected so that realistic peripheral overheads could be included. The macro includes subarrays, address selection, read/write logic, input/output registers, and IMC-related peripheral circuits. The architecture supports four operating modes controlled by read and write enable signals:
+
+\begin{center}
+\begin{tabular}{c c c}
+\toprule
+R\_EN & W\_EN & Mode \\
+\midrule
+0 & 0 & Sleep \\
+0 & 1 & Read \\
+1 & 0 & Write \\
+1 & 1 & IMC \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The word size is 8 bits. In IMC mode, an 8-bit weight and a starting address are supplied, and the next seven words are accumulated.
+
+\subsection{6T and 8T SRAM Bitcell Design}
+
+The 6T SRAM bitcell is compact and optimized for density, making it attractive for storage-centric arrays. However, it uses the same access transistors for read and write operations. During multi-row IMC activity, this shared path can disturb the internal storage nodes.
+
+The 8T SRAM bitcell adds a separate read path through a read wordline (RWL) and read bitline (RBL). This isolates the stored data from the read discharge path, which is essential when many rows are activated repeatedly or simultaneously.
+
+\placeholderfig
+{Placeholder: fig1\_6T\_8T\_cell\_comparison}
+{Comparison of 6T and 8T SRAM bitcells. The 6T cell is denser, while the 8T cell adds an isolated RWL/RBL read path that improves robustness during IMC operation.}
+{fig:cells}
+
+Figure~\ref{fig:cells} should contain the 6T and 8T schematics side-by-side. This figure supports the main architectural motivation: 8T increases area, but its separate read path prevents read-disturb during parallel IMC reads.
+
+\subsection{Timing and Functional Verification}
+
+Correct SRAM operation was verified before evaluating IMC behavior. The required timing sequence includes precharge, wordline activation, bitline discharge or averaging, sensing, and storage-node retention.
+
+\placeholderfig
+{Placeholder: fig2\_timing\_and\_transient\_verification}
+{Timing and transient verification of SRAM operation. The figure should show WL, RWL, BL, BLB, RBL, Q, and QBAR during write, read, and IMC-related activity.}
+{fig:timing}
+
+Figure~\ref{fig:timing} should include the timing diagram or Cadence transient waveform. The key evidence is that Q and QBAR remain stable while the read bitline responds correctly, demonstrating that the 8T read path supports reliable sensing without disturbing stored data.
+
+\subsection{Bit-Serial and Bit-Parallel MAC}
+
+For binary weights $\mathbf{w}$ and inputs $\mathbf{x}$, the MAC operation is
+
+\begin{equation}
+Y = \sum_{i=0}^{N-1} w_i x_i .
+\end{equation}
+
+In bit-serial IMC, one input bit-slice is processed per cycle:
+
+\begin{equation}
+Y = \sum_{b=0}^{B-1} 2^b \left(\sum_i w_i x_{i,b}\right),
+\end{equation}
+
+where $x_{i,b}$ is bit $b$ of input $x_i$. Bit-serial computation requires more cycles but reduces analog conversion complexity. Bit-parallel computation evaluates multiple bits at once, reducing latency but requiring analog accumulation and ADC conversion.
+
+\placeholderfig
+{Placeholder: fig3\_bitserial\_bitparallel\_flow}
+{Bit-serial versus bit-parallel IMC dataflow. Bit-serial reduces ADC overhead but requires more cycles, while bit-parallel reduces latency at the cost of higher conversion energy.}
+{fig:flow}
+
+\subsection{ADC Implementation}
+
+A 3-bit and a 6-bit resolution ADC was created to read the voltage on the bitlines for both bit-serial and bit-parallel computations. A flash ADC architecture was chosen for its high speed and performance at lower resolutions \cite{ref4}. The comparator is a strongARM latch \cite{ref5}. The 3-bit and 6-bit ADC transient simulations are shown in Figure \ref{fig:ADC_trans}. The 3-bit ADC operates at a speed up to 1 GHz, and the 6-bit ADC is at 250 MHz. 
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{ADC_trans.png}
+    \caption{Simulation showing ADC functionality, with the input signal on the right side and a digitized output on the left side. 6-bit is on top and 3-bit is on the bottom.}
+    \label{fig:ADC_trans}
+\end{figure}
+
+
+
+\subsection{Subarray Optimization}
+
+Initial exploration considered 64$\times$64 subarrays, but the final design moved toward larger subarrays such as 64$\times$128 and 64$\times$256. The motivation was that bitline length dominates energy cost, while overly small subarrays duplicate too much peripheral circuitry. Bitline switching energy is approximated as
+
+\begin{equation}
+E_{BL} = C_{BL}V_{DD}^{2}.
+\end{equation}
+
+A 64$\times$256 subarray provided the best tradeoff between bitline capacitance and peripheral duplication.
+
+\placeholderfig
+{Placeholder: fig4\_subarray\_energy\_sweep}
+{Subarray organization and energy sweep. The figure should show the transition from 64$\times$64 to larger subarrays and identify 64$\times$256 as the lowest-energy design point.}
+{fig:subarray}
+
+Figure~\ref{fig:subarray} should combine the subarray organization and energy trend, showing why 64$\times$256 was selected for the final SRAM macro.
+
+\FloatBarrier
+
+\section{Results and Discussion}
+
+\subsection{Functional Verification}
+
+The SRAM bitcells and array-level operation were verified using transient simulations and scripted read/write tests. These simulations confirmed that data can be written, held, and read correctly before enabling IMC mode. This verification is represented in Fig.~\ref{fig:timing} and should include both bitcell-level and array-level evidence.
+
+\subsection{Energy Comparison}
+
+Table~\ref{tab:energy} compares the final energy per MAC for the two 8T IMC architectures.
+
+\begin{table}[H]
+\caption{Energy per MAC Comparison}
+\label{tab:energy}
+\centering
+\begin{tabular}{lc}
+\toprule
+Architecture & Energy (fJ/MAC) \\
+\midrule
+8T Bit-Serial & 13,687 \\
+8T Bit-Parallel & 39,076 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The bit-parallel implementation consumes nearly three times more energy because the ADC alone contributes approximately 38,505\,fJ. Therefore, the bit-parallel architecture is faster, but its energy is dominated by conversion overhead rather than the SRAM array itself.
+
+\placeholderfig
+{Placeholder: fig5\_energy\_comparison}
+{Energy breakdown of 8T bit-serial and 8T bit-parallel IMC. Bit-parallel consumes significantly more energy because ADC conversion dominates the total.}
+{fig:energy}
+
+\subsection{Latency and Area}
+
+Bit-parallel IMC completes one operation in 3 cycles, compared with 9 cycles for bit-serial. This makes bit-parallel attractive for throughput-constrained systems. However, the energy penalty is large, so bit-serial is preferred when low power is the primary objective.
+
+Table~\ref{tab:count} compares the transistor counts of the 6T and 8T bit-serial architectures.
+
+\begin{table}[H]
+\caption{Transistor Count Comparison}
+\label{tab:count}
+\centering
+\begin{tabular}{lc}
+\toprule
+Architecture & Count (Millions) \\
+\midrule
+6T Bit-Serial & 3.30M \\
+8T Bit-Serial & 4.36M \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 8T implementation increases transistor count by approximately 33\%. This overhead is the cost of adding a robust read path, but it is justified for IMC because read stability becomes more important than maximum density.
+
+\placeholderfig
+{Placeholder: fig6\_latency\_transistor\_count}
+{Latency and transistor-count comparison. Bit-parallel improves speed with 3 cycles versus 9 cycles, while 8T increases transistor count by approximately 33\% compared with 6T.}
+{fig:latency_area}
+
+\subsection{ADC Accuracy and Monte Carlo Robustness}
+
+A 3-bit flash ADC was used for approximate bit-parallel computation. Monte Carlo simulation showed a worst-case adjacent-code separation of approximately 17.5$\sigma$, indicating strong robustness under process variation.
+
+\placeholderfig
+{Placeholder: fig7\_adc\_montecarlo}
+{ADC transfer and Monte Carlo robustness. The 3-bit ADC shows approximately 17.5$\sigma$ worst-case separation between adjacent codes, but calibration is still needed to address non-linearity.}
+{fig:adc_mc}
+
+Although the ADC is statistically robust, large separation alone does not guarantee ideal linearity. Comparator offset, resistor ladder mismatch, and code transition skew can still introduce non-linear behavior. Therefore, calibration sweeps are required for improved accuracy.
+
+\subsection{Energy-Delay Product and Overall Tradeoff}
+
+To jointly evaluate speed and efficiency, the energy-delay product is defined as
+
+\begin{equation}
+EDP = E \cdot t_d ,
+\end{equation}
+
+where $E$ is energy per MAC and $t_d$ is delay. Bit-parallel has lower delay, but its ADC overhead greatly increases energy. Bit-serial often achieves a better energy-delay tradeoff because its lower energy outweighs the additional cycles.
+
+\placeholderfig
+{Placeholder: fig8\_edp\_tradeoff\_summary}
+{Final design-space tradeoff summary comparing density, energy, speed, robustness, and complexity for the evaluated SRAM IMC architectures.}
+{fig:tradeoff}
+
+Figure~\ref{fig:tradeoff} should summarize the final design decision. The 6T architecture is best for density, the 8T architecture is best for robust IMC operation, bit-parallel is best for speed, and 8T bit-serial provides the best low-energy solution.
+
+\FloatBarrier
+
+\section{Conclusion}
+
+This work evaluated SRAM-based IMC across bitcell topology and compute style. Results show that bitline energy dominates subarray sizing, motivating a 64$\times$256 partition. The 8T bitcell is strongly preferred for IMC because its isolated read path prevents read disturb during parallel accesses. Among compute styles, bit-serial achieved the lowest energy at 13,687\,fJ/MAC, while bit-parallel achieved 3-cycle latency but consumed 39,076\,fJ/MAC due to ADC overhead. Monte Carlo results showed a worst-case 17.5$\sigma$ ADC code separation, indicating strong robustness but motivating calibration sweeps for accuracy. Overall, for edge devices prioritizing energy efficiency, the preferred architecture is 8T bit-serial SRAM IMC.
+
+\balance
+
+\begin{thebibliography}{99}
+
+\bibitem{ref1}
+K. Yoshioka, S. Ando, S. Miyagi, Y.-C. Chen, and W. Zhang,
+``A Review of SRAM-based Compute-in-Memory Circuits,''
+arXiv:2411.06079v2, 2024.
+
+\bibitem{ref2}
+D. Kushwaha, R. V. Joshi, A. Joshi, S. Dasgupta, A. Goel, and A. Bulusu,
+``SRAM-Based Analog Compute-In-Memory Architecture Using C-2C Ladder and Signal Margin Assisted Design Methodology,''
+Proc. ISQED, 2024.
+
+\bibitem{ref3}
+A. K. M. and S. M. S.,
+``A Novel 8T SRAM-Based In-Memory Computing Architecture for Multi-Bit MAC and Logic Operations,''
+arXiv:2512.00441v1, 2025.
+
+\bibitem{ref4}
+H. Jiang \emph{et al.},
+``Analog-to-Digital Converter Design Exploration for Compute-in-Memory Accelerators,''
+\emph{IEEE Design \& Test}, vol. 39, no. 2, pp. 48--55, 2022.
+
+\bibitem{ref5}
+B. Razavi,
+``The StrongARM Latch [A Circuit for All Seasons],''
+\emph{IEEE Solid-State Circuits Magazine}, vol. 7, no. 2, pp. 12--17, 2015.
+
+\end{thebibliography}
+
+\end{document}

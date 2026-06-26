@@ -1,0 +1,1369 @@
+\# Program start time:     UTC 2026.04.02 02:36:50.765
+\# Local time: EDT (UTC-04:00) 2026.04.01 22:36:50.765
+\o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 01/30/2024 20:11 (cpgbld02) $
+\o Hierarchy:		/net/redfox.ece.Virginia.EDU/isan3/app6/cadence/IC618/tools.lnx86/dfII/
+\o Sub version:		sub-version  IC6.1.8-64b.500.35  (64-bit addresses)
+\# Command line:	/app6/cadence/IC618/tools.lnx86/dfII/bin/64bit/virtuoso -ocean -nographE -log sim.log -replay sim.ocn
+\# Host name (type):	gridley.ece.Virginia.EDU (x86_64)
+\# Operating system:	Linux 3.10.0-1160.147.1.el7.x86_64 #1 SMP Thu Feb 26 14:07:20 EST 2026
+\# Linux /etc/issue:	\S
+\# Linux /etc/issue:	Kernel \r on an \m
+\# X display name (WxH):	:5995 (1024x868)
+\# Available geometry:			TL(0:0) BR(1023:867)
+\# X server:			The X.Org Foundation
+\# Depth of Visual (Root):	24 (24)
+\# Number of Planes Used:	24
+\# X version:		11.0 (vendor release 12004000)
+\# X resource pool:	base 0x400000, mask 0x1fffff (2097151), shift 0
+\# 			current id 0x0, current max 0x1ffffa (2097146)
+\# Max data seg size:	     unlimited
+\# Max process size:	     unlimited
+\# Initial sbrk value:	        618 MB
+\# Available memory:	    205,077 MB
+\# System memory:	    324,052 MB
+\# Maximum memory size:	    323,724 MB
+\# Max mem available:	    205,368 MB
+\# Initial memory used:	        291 MB
+\#        process size:	      1,888 MB
+\# Thread usage limits (effective/default):	maxthreads 4096/4096 maxload 48.00/48.00
+\# Qt version:		5.9.1
+\# Window Manager:	other
+\# User Name:		jrs6qe
+\o Working Directory:	gridley.ece.Virginia.EDU:/net/marysrock.ece.Virginia.EDU/maryisan/users/jrs6qe/test01/cell_sweep
+\# Process Id:		27398
+\o 
+\o COPYRIGHT (C) 1992-2024  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
+\o           (C) 1992-2024  UNIX SYSTEMS Laboratories INC.,
+\o                          Reproduced with permission.
+\o 
+\o This Cadence Design Systems program and online documentation are
+\o proprietary/confidential information and may be disclosed/used only
+\o as authorized in a license agreement controlling such use and disclosure.
+\o 
+\o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
+\o Use/reproduction/disclosure is subject to restriction
+\o set forth at FAR 1252.227-19 or its equivalent.
+\o Loading geView.cxt 
+\o Loading menuBuilder.cxt 
+\o Loading schView.cxt 
+\o Loading selectSv.cxt 
+\o Loading wireEdit.cxt 
+\o Loading pte2.cxt 
+\o Loading xlUI.cxt 
+\o Loading auCore.cxt 
+\o Loading vhdl.cxt 
+\o Loading seismic.cxt 
+\o Loading ci.cxt 
+\# Memory report: using         455 MB, process size 2,085 MB at UTC 2026.04.02 02:36:52.032
+\o Loading ams.cxt 
+\o Loading adexlDM.cxt 
+\o Loading cpf.cxt 
+\o Loading cli.cxt 
+\o Loading lp.cxt 
+\# [22:36:50.297873] Configured Lic search path (22.01-s002): 5280@license2.ece.virginia.edu
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.01s.
+\p > 
+\w *WARNING* could not load font "-*-courier-medium-r-*-*-12-*", using font "fixed"
+\i ;; 6T Cell Sizing Sweep — VTC for Read SNM
+\i simulator( 'spectre )
+\# [22:36:52.395138] Periodic Lic check successful
+\# [22:36:52.395146] Feature usage summary:
+\# [22:36:52.395146] 111
+\o Loading oasis.cxt 
+\o Loading dal.cxt 
+\o Loading awv.cxt 
+\o Loading vdsil.cxt 
+\o Loading analog.cxt 
+\o Loading asimenv.cxt 
+\o Loading spectrei.cxt 
+\o Loading socket.cxt 
+\o Loading par.cxt 
+\o Loading alvs.cxt 
+\o Loading caa.cxt 
+\o Loading amps.cxt 
+\o Loading adexlCore.cxt 
+\o Loading adexl.cxt 
+\o Loading lx.cxt 
+\o Loading lce.cxt 
+\o Loading le.cxt 
+\w *WARNING* could not load font "-*-helvetica-medium-r-*-*-12-*", using font "fixed"
+\w *WARNING* Font name -*-helvetica-medium-r-*-*-12-* is invalid 
+\w *WARNING* Font name -*-helvetica-medium-r-*-*-12-* is invalid 
+\w *WARNING* Font name -*-helvetica-medium-r-*-*-12-* is invalid 
+\w *WARNING* Font name -*-helvetica-medium-r-*-*-12-* is invalid 
+\w *WARNING* Font name -*-helvetica-medium-r-*-*-12-* is invalid 
+\w *WARNING* Font name -*-helvetica-medium-r-*-*-12-* is invalid 
+\o Loading drdEdit.cxt 
+\o Loading rte.cxt 
+\o Loading te.cxt 
+\o Loading schHDL.cxt 
+\# Memory report: using         616 MB, process size 2,369 MB at UTC 2026.04.02 02:36:54.112
+\o Loading devCheck.cxt 
+\o Loading relXpert.cxt 
+\o Loading simui.cxt 
+\t spectre
+\p > 
+\i design( "netlist" )
+\o INFO (OCN-6058): amap directory is missing in the netlist directory. Schematic names will not
+\o         get mapped to simulator names. Ensure that amap directory is present in the netlist
+\o         directory.
+\t "netlist"
+\p > 
+\i resultsDir( "./results" )
+\t "./results"
+\p > 
+\i ;; DC sweep: VTC for SNM (sweep VN from 0 to VDD)
+\i analysis( 'dc ?saveOppoint t ?dev "V_VN" ?param "dc" ?start 0 ?stop 1.1 ?step 0.005 )
+\t "0.005"
+\p > 
+\i save( 'v "QB_b100_g100" "Q_b100_g100" )
+\t "Q_b100_g100"
+\p > 
+\i save( 'v "QB_b100_g125" "Q_b100_g125" )
+\t "Q_b100_g125"
+\p > 
+\i save( 'v "QB_b100_g150" "Q_b100_g150" )
+\t "Q_b100_g150"
+\p > 
+\i save( 'v "QB_b100_g200" "Q_b100_g200" )
+\t "Q_b100_g200"
+\p > 
+\i save( 'v "QB_b100_g250" "Q_b100_g250" )
+\t "Q_b100_g250"
+\p > 
+\i save( 'v "QB_b133_g100" "Q_b133_g100" )
+\t "Q_b133_g100"
+\p > 
+\i save( 'v "QB_b133_g125" "Q_b133_g125" )
+\t "Q_b133_g125"
+\p > 
+\i save( 'v "QB_b133_g150" "Q_b133_g150" )
+\t "Q_b133_g150"
+\p > 
+\i save( 'v "QB_b133_g200" "Q_b133_g200" )
+\t "Q_b133_g200"
+\p > 
+\i save( 'v "QB_b133_g250" "Q_b133_g250" )
+\t "Q_b133_g250"
+\p > 
+\i save( 'v "QB_b150_g100" "Q_b150_g100" )
+\t "Q_b150_g100"
+\p > 
+\i save( 'v "QB_b150_g125" "Q_b150_g125" )
+\t "Q_b150_g125"
+\p > 
+\i save( 'v "QB_b150_g150" "Q_b150_g150" )
+\t "Q_b150_g150"
+\p > 
+\i save( 'v "QB_b150_g200" "Q_b150_g200" )
+\t "Q_b150_g200"
+\p > 
+\i save( 'v "QB_b150_g250" "Q_b150_g250" )
+\t "Q_b150_g250"
+\p > 
+\i save( 'v "QB_b200_g100" "Q_b200_g100" )
+\t "Q_b200_g100"
+\p > 
+\i save( 'v "QB_b200_g125" "Q_b200_g125" )
+\t "Q_b200_g125"
+\p > 
+\i save( 'v "QB_b200_g150" "Q_b200_g150" )
+\t "Q_b200_g150"
+\p > 
+\i save( 'v "QB_b200_g200" "Q_b200_g200" )
+\t "Q_b200_g200"
+\p > 
+\i save( 'v "QB_b200_g250" "Q_b200_g250" )
+\t "Q_b200_g250"
+\p > 
+\i save( 'v "QB_b250_g100" "Q_b250_g100" )
+\t "Q_b250_g100"
+\p > 
+\i save( 'v "QB_b250_g125" "Q_b250_g125" )
+\t "Q_b250_g125"
+\p > 
+\i save( 'v "QB_b250_g150" "Q_b250_g150" )
+\t "Q_b250_g150"
+\p > 
+\i save( 'v "QB_b250_g200" "Q_b250_g200" )
+\t "Q_b250_g200"
+\p > 
+\i save( 'v "QB_b250_g250" "Q_b250_g250" )
+\t "Q_b250_g250"
+\p > 
+\i save( 'v "QB_b300_g100" "Q_b300_g100" )
+\t "Q_b300_g100"
+\p > 
+\i save( 'v "QB_b300_g125" "Q_b300_g125" )
+\t "Q_b300_g125"
+\p > 
+\i save( 'v "QB_b300_g150" "Q_b300_g150" )
+\t "Q_b300_g150"
+\p > 
+\i save( 'v "QB_b300_g200" "Q_b300_g200" )
+\t "Q_b300_g200"
+\p > 
+\i save( 'v "QB_b300_g250" "Q_b300_g250" )
+\t "Q_b300_g250"
+\p > 
+\i run()
+\o Delete psf data in /net/marysrock.ece.Virginia.EDU/maryisan/users/jrs6qe/test01/cell_sweep/results/psf.
+\o Loading hspiceD.cxt 
+\o Loading spectreinl.cxt 
+\o Loading msgHandler.cxt 
+\o Loading UltraSim.cxt 
+\o Loading AMSOSS.cxt 
+\o Loading AMS.cxt 
+\o Loading monte.cxt 
+\o Loading vqp.cxt 
+\o WARNING (ADE-3021): Schematics for nets could not be mapped to simulators. Ensure that
+\o         an amap directory exists in the netlist directory.
+\o 
+\o Spectre (R) Circuit Simulator
+\o Version 18.1.0.235.isr3 64bit -- 8 Jan 2019
+\o Copyright (C) 1989-2019 Cadence Design Systems, Inc. All rights reserved
+\o         worldwide. Cadence and Spectre are registered trademarks of Cadence
+\o         Design Systems, Inc. All others are the property of their respective
+\o         holders.
+\o 
+\o Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA
+\o         Security, Inc.
+\o 
+\o User: jrs6qe   Host: gridley.ece.Virginia.EDU   HostID: 8F8051E7   PID: 27815
+\o Memory  available: 9.3753 GB  physical: 202.3544 GB
+\o Linux  
+\o         : Red Hat Enterprise Linux Server release 7.9 (Maipo)
+\o CPU Type: Intel(R) Xeon(R) Silver 4214 CPU @ 2.20GHz
+\o         Socket: Processors [Frequency] (Hyperthreaded Processor)
+\o         0:       0 [2716.3] ( 24 ),  2 [2727.6] ( 26 ),  4 [2699.9] ( 28 )
+\o                  6 [2700.0] ( 30 ),  8 [2709.3] ( 32 ), 10 [2704.5] ( 34 )
+\o                 12 [2699.9] ( 36 ), 14 [2667.6] ( 38 ), 16 [2514.2] ( 40 )
+\o                 18 [2660.0] ( 42 ), 20 [2711.1] ( 44 ), 22 [2468.7] ( 46 )
+\o         1:       1 [2699.9] ( 25 ),  3 [2699.9] ( 27 ),  5 [2699.9] ( 29 )
+\o                  7 [2699.9] ( 31 ),  9 [2699.9] ( 33 ), 11 [2699.9] ( 35 )
+\o                 13 [2699.9] ( 37 ), 15 [2699.9] ( 39 ), 17 [2699.9] ( 41 )
+\o                 19 [2699.9] ( 43 ), 21 [2699.9] ( 45 ), 23 [2699.9] ( 47 )
+\o         
+\o System load averages (1min, 5min, 15min) : 8.2 %, 9.2 %, 12.8 %
+\o Hyperthreading is enabled
+\o HPC is enabled
+\o 
+\o 
+\o Simulating `input.scs' on gridley.ece.Virginia.EDU at 10:36:54 PM, Wed Apr 1,
+\o         2026 (process id: 27815).
+\o Current working directory:
+\o         /net/marysrock.ece.Virginia.EDU/maryisan/users/jrs6qe/test01/cell_sweep
+\o Command line:
+\o     /app6/cadence/SPECTRE181/tools/bin/spectre -64 input.scs +escchars  \
+\o         +log results/psf/spectre.out +inter=mpsc  \
+\o         +mpssession=spectre0_27398_1 -format psfxl -raw results/psf  \
+\o         +aps +mt +lqtimeout 900 -maxw 5 -maxn 5 -env ade
+\o Reading file: 
+\o         /net/marysrock.ece.Virginia.EDU/maryisan/users/jrs6qe/test01/cell_sweep/input.scs
+\o Reading link:  /app6
+\o Reading file: 
+\o         /net/redfox.ece.Virginia.EDU/isan3/app6/cadence/SPECTRE181/tools.lnx86/spectre/etc/configs/mapsubckt.cfg
+\o Reading file: 
+\o         /net/redfox.ece.Virginia.EDU/isan3/app6/cadence/SPECTRE181/tools.lnx86/spectre/etc/configs/spectre.cfg
+\o Reading file: 
+\o         /net/hawksbill.ece.Virginia.EDU/hawkdata1/scratch/plato/app/lib/freepdk45/trunk/ncsu_basekit/models/hspice/tran_models/models_nom/NMOS_VTL.inc
+\o Reading file: 
+\o         /net/hawksbill.ece.Virginia.EDU/hawkdata1/scratch/plato/app/lib/freepdk45/trunk/ncsu_basekit/models/hspice/tran_models/models_nom/PMOS_VTL.inc
+\o Time for NDB Parsing: CPU = 75.174 ms, elapsed = 218.533 ms.
+\o Time accumulated: CPU = 102.125 ms, elapsed = 218.54 ms.
+\o Peak resident memory used = 49.3 Mbytes.
+\o 
+\o 
+\o Warning from spectre during hierarchy flattening.
+\o     WARNING (SFE-32):
+\o         "/net/hawksbill.ece.Virginia.EDU/hawkdata1/scratch/plato/app/lib/freepdk45/trunk/ncsu_basekit/models/hspice/tran_models/models_nom/PMOS_VTL.inc"
+\o         3: Duplicate specification for parameter `toxref' (using last value
+\o         specified).
+\o 
+\o Time for Elaboration: CPU = 20.713 ms, elapsed = 21.594 ms.
+\o Time accumulated: CPU = 122.935 ms, elapsed = 240.232 ms.
+\o Peak resident memory used = 55.9 Mbytes.
+\o 
+\o 
+\o Warning from spectre during hierarchy flattening.
+\o     WARNING (SPECTRE-17101): The value 'psf' specified using the
+\o         'checklimitdest' option will no longer be supported in future
+\o         releases.
+\o 
+\o 
+\o Time for EDB Visiting: CPU = 2.545 ms, elapsed = 2.55203 ms.
+\o Time accumulated: CPU = 125.576 ms, elapsed = 242.879 ms.
+\o Peak resident memory used = 57.1 Mbytes.
+\o 
+\o 
+\o Notice from spectre during initial setup.
+\o     Number of thread was limited because of small circuit size.
+\o 
+\o Global user options:
+\o          psfversion = 1.1.0
+\o             vabstol = 1e-06
+\o             iabstol = 1e-12
+\o                temp = 27
+\o                gmin = 1e-12
+\o              rforce = 1
+\o            maxnotes = 5
+\o            maxwarns = 5
+\o              digits = 5
+\o                cols = 80
+\o              pivrel = 0.001
+\o            sensfile = results/psf/sens.output
+\o      checklimitdest = psf
+\o                save = allpub
+\o              reltol = 0.001
+\o                tnom = 27
+\o              scalem = 1
+\o               scale = 1
+\o 
+\o Scoped user options:
+\o 
+\o Circuit inventory:
+\o               nodes 66
+\o               bsim4 180   
+\o             vsource 6     
+\o 
+\o Analysis and control statement inventory:
+\o                  dc 2     
+\o                info 7     
+\o 
+\o Output statements:
+\o              .probe 0     
+\o            .measure 0     
+\o                save 1     
+\o 
+\o 
+\o Notice from spectre during initial setup.
+\o     1 vsources are short because their absolute value is less than or equal to
+\o         'vabsshort'.
+\o     APS Enabled.
+\o     Multithreading Enabled: 4 threads in the system with 48 available
+\o         processors.
+\o 
+\o Time for parsing: CPU = 24.234 ms, elapsed = 67.1821 ms.
+\o Time accumulated: CPU = 149.895 ms, elapsed = 310.145 ms.
+\o Peak resident memory used = 61.5 Mbytes.
+\o 
+\o ~~~~~~~~~~~~~~~~~~~~~~
+\o Pre-Simulation Summary
+\o ~~~~~~~~~~~~~~~~~~~~~~
+\o ~~~~~~~~~~~~~~~~~~~~~~
+\o Entering remote command mode using MPSC service (spectre, ipi, v0.0,
+\o         spectre0_27398_1, ).
+\o Spectre Control Language log file is `input.scllog'.
+\o simulate...
+\o 
+\o ******************
+\o DC Analysis `dcOp'
+\o ******************
+\o 
+\o Opening the PSF file results/psf/dcOp.dc ...
+\o Important parameter values:
+\o     reltol = 1e-03
+\o     abstol(V) = 1 uV
+\o     abstol(I) = 1 pA
+\o     temp = 27 C
+\o     tnom = 27 C
+\o     tempeffects = all
+\o     gmindc = 1 pS
+\o     rabsshort = 1 mOhm
+\o 
+\o Maximum value achieved for any signal of each quantity: 
+\o V: V(BL) = 1.1 V
+\o I: I(V0:p) = 2.026 uA
+\o Convergence achieved in 8 iterations.
+\o DC simulation time: CPU = 15.28 ms, elapsed = 17.916 ms.
+\o Total time required for dc analysis `dcOp': CPU = 15.322 ms, elapsed = 17.9532
+\o         ms.
+\o Time accumulated: CPU = 170.182 ms, elapsed = 1.06741 s.
+\o Peak resident memory used = 63.3 Mbytes.
+\o 
+\o dcOpInfo: writing operating point information to rawfile.
+\o 
+\o Opening the PSF file results/psf/dcOpInfo.info ...
+\o 
+\o ******************************************
+\o DC Analysis `dc': V_VN:dc = (0 V -> 1.1 V)
+\o ******************************************
+\o 
+\o Opening the PSF file results/psf/dc.dc ...
+\o Important parameter values:
+\o     reltol = 1e-03
+\o     abstol(V) = 1 uV
+\o     abstol(I) = 1 pA
+\o     temp = 27 C
+\o     tnom = 27 C
+\o     tempeffects = all
+\o     gmindc = 1 pS
+\o     rabsshort = 1 mOhm
+\o     dc: dc = 30 mV       (2.73 %), step = 5 mV         (455 m%)
+\o     dc: dc = 35 mV       (3.18 %), step = 5 mV         (455 m%)
+\o     dc: dc = 40 mV       (3.64 %), step = 5 mV         (455 m%)
+\o     dc: dc = 45 mV       (4.09 %), step = 5 mV         (455 m%)
+\o     dc: dc = 50 mV       (4.55 %), step = 5 mV         (455 m%)
+\o     dc: dc = 55 mV          (5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 60 mV       (5.45 %), step = 5 mV         (455 m%)
+\o     dc: dc = 65 mV       (5.91 %), step = 5 mV         (455 m%)
+\o     dc: dc = 70 mV       (6.36 %), step = 5 mV         (455 m%)
+\o     dc: dc = 75 mV       (6.82 %), step = 5 mV         (455 m%)
+\o     dc: dc = 80 mV       (7.27 %), step = 5 mV         (455 m%)
+\o     dc: dc = 85 mV       (7.73 %), step = 5 mV         (455 m%)
+\o     dc: dc = 90 mV       (8.18 %), step = 5 mV         (455 m%)
+\o     dc: dc = 95 mV       (8.64 %), step = 5 mV         (455 m%)
+\o     dc: dc = 100 mV      (9.09 %), step = 5 mV         (455 m%)
+\o     dc: dc = 105 mV      (9.55 %), step = 5 mV         (455 m%)
+\o     dc: dc = 110 mV        (10 %), step = 5 mV         (455 m%)
+\o     dc: dc = 115 mV      (10.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 120 mV      (10.9 %), step = 5 mV         (455 m%)
+\o     dc: dc = 125 mV      (11.4 %), step = 5 mV         (455 m%)
+\o     dc: dc = 130 mV      (11.8 %), step = 5 mV         (455 m%)
+\o     dc: dc = 135 mV      (12.3 %), step = 5 mV         (455 m%)
+\o     dc: dc = 140 mV      (12.7 %), step = 5 mV         (455 m%)
+\o     dc: dc = 145 mV      (13.2 %), step = 5 mV         (455 m%)
+\o     dc: dc = 150 mV      (13.6 %), step = 5 mV         (455 m%)
+\o     dc: dc = 155 mV      (14.1 %), step = 5 mV         (455 m%)
+\o     dc: dc = 160 mV      (14.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 165 mV        (15 %), step = 5 mV         (455 m%)
+\o     dc: dc = 170 mV      (15.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 175 mV      (15.9 %), step = 5 mV         (455 m%)
+\o     dc: dc = 180 mV      (16.4 %), step = 5 mV         (455 m%)
+\o     dc: dc = 185 mV      (16.8 %), step = 5 mV         (455 m%)
+\o     dc: dc = 190 mV      (17.3 %), step = 5 mV         (455 m%)
+\o     dc: dc = 195 mV      (17.7 %), step = 5 mV         (455 m%)
+\o     dc: dc = 200 mV      (18.2 %), step = 5 mV         (455 m%)
+\o     dc: dc = 205 mV      (18.6 %), step = 5 mV         (455 m%)
+\o     dc: dc = 210 mV      (19.1 %), step = 5 mV         (455 m%)
+\o     dc: dc = 215 mV      (19.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 220 mV        (20 %), step = 5 mV         (455 m%)
+\o     dc: dc = 225 mV      (20.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 230 mV      (20.9 %), step = 5 mV         (455 m%)
+\o     dc: dc = 235 mV      (21.4 %), step = 5 mV         (455 m%)
+\o     dc: dc = 240 mV      (21.8 %), step = 5 mV         (455 m%)
+\o     dc: dc = 245 mV      (22.3 %), step = 5 mV         (455 m%)
+\o     dc: dc = 250 mV      (22.7 %), step = 5 mV         (455 m%)
+\o     dc: dc = 255 mV      (23.2 %), step = 5 mV         (455 m%)
+\o     dc: dc = 260 mV      (23.6 %), step = 5 mV         (455 m%)
+\o     dc: dc = 265 mV      (24.1 %), step = 5 mV         (455 m%)
+\o     dc: dc = 270 mV      (24.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 275 mV        (25 %), step = 5 mV         (455 m%)
+\o     dc: dc = 280 mV      (25.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 285 mV      (25.9 %), step = 5 mV         (455 m%)
+\o     dc: dc = 290 mV      (26.4 %), step = 5 mV         (455 m%)
+\o     dc: dc = 295 mV      (26.8 %), step = 5 mV         (455 m%)
+\o     dc: dc = 300 mV      (27.3 %), step = 5 mV         (455 m%)
+\o     dc: dc = 305 mV      (27.7 %), step = 5 mV         (455 m%)
+\o     dc: dc = 310 mV      (28.2 %), step = 5 mV         (455 m%)
+\o     dc: dc = 315 mV      (28.6 %), step = 5 mV         (455 m%)
+\o     dc: dc = 320 mV      (29.1 %), step = 5 mV         (455 m%)
+\o     dc: dc = 325 mV      (29.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 330 mV        (30 %), step = 5 mV         (455 m%)
+\o     dc: dc = 335 mV      (30.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 340 mV      (30.9 %), step = 5 mV         (455 m%)
+\o     dc: dc = 345 mV      (31.4 %), step = 5 mV         (455 m%)
+\o     dc: dc = 350 mV      (31.8 %), step = 5 mV         (455 m%)
+\o     dc: dc = 355 mV      (32.3 %), step = 5 mV         (455 m%)
+\o     dc: dc = 360 mV      (32.7 %), step = 5 mV         (455 m%)
+\o     dc: dc = 365 mV      (33.2 %), step = 5 mV         (455 m%)
+\o     dc: dc = 370 mV      (33.6 %), step = 5 mV         (455 m%)
+\o     dc: dc = 375 mV      (34.1 %), step = 5 mV         (455 m%)
+\o     dc: dc = 380 mV      (34.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 385 mV        (35 %), step = 5 mV         (455 m%)
+\o     dc: dc = 390 mV      (35.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 395 mV      (35.9 %), step = 5 mV         (455 m%)
+\o     dc: dc = 400 mV      (36.4 %), step = 5 mV         (455 m%)
+\o     dc: dc = 405 mV      (36.8 %), step = 5 mV         (455 m%)
+\o     dc: dc = 410 mV      (37.3 %), step = 5 mV         (455 m%)
+\o     dc: dc = 415 mV      (37.7 %), step = 5 mV         (455 m%)
+\o     dc: dc = 420 mV      (38.2 %), step = 5 mV         (455 m%)
+\o     dc: dc = 425 mV      (38.6 %), step = 5 mV         (455 m%)
+\o     dc: dc = 430 mV      (39.1 %), step = 5 mV         (455 m%)
+\o     dc: dc = 435 mV      (39.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 440 mV        (40 %), step = 5 mV         (455 m%)
+\o     dc: dc = 445 mV      (40.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 450 mV      (40.9 %), step = 5 mV         (455 m%)
+\o     dc: dc = 455 mV      (41.4 %), step = 5 mV         (455 m%)
+\o     dc: dc = 460 mV      (41.8 %), step = 5 mV         (455 m%)
+\o     dc: dc = 465 mV      (42.3 %), step = 5 mV         (455 m%)
+\o     dc: dc = 470 mV      (42.7 %), step = 5 mV         (455 m%)
+\o     dc: dc = 475 mV      (43.2 %), step = 5 mV         (455 m%)
+\o     dc: dc = 480 mV      (43.6 %), step = 5 mV         (455 m%)
+\o     dc: dc = 485 mV      (44.1 %), step = 5 mV         (455 m%)
+\o     dc: dc = 490 mV      (44.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 495 mV        (45 %), step = 5 mV         (455 m%)
+\o     dc: dc = 500 mV      (45.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 505 mV      (45.9 %), step = 5 mV         (455 m%)
+\o     dc: dc = 510 mV      (46.4 %), step = 5 mV         (455 m%)
+\o     dc: dc = 515 mV      (46.8 %), step = 5 mV         (455 m%)
+\o     dc: dc = 520 mV      (47.3 %), step = 5 mV         (455 m%)
+\o     dc: dc = 525 mV      (47.7 %), step = 5 mV         (455 m%)
+\o     dc: dc = 530 mV      (48.2 %), step = 5 mV         (455 m%)
+\o     dc: dc = 535 mV      (48.6 %), step = 5 mV         (455 m%)
+\o     dc: dc = 540 mV      (49.1 %), step = 5 mV         (455 m%)
+\o     dc: dc = 545 mV      (49.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 550 mV        (50 %), step = 5 mV         (455 m%)
+\o     dc: dc = 555 mV      (50.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 560 mV      (50.9 %), step = 5 mV         (455 m%)
+\o     dc: dc = 565 mV      (51.4 %), step = 5 mV         (455 m%)
+\o     dc: dc = 570 mV      (51.8 %), step = 5 mV         (455 m%)
+\o     dc: dc = 575 mV      (52.3 %), step = 5 mV         (455 m%)
+\o     dc: dc = 580 mV      (52.7 %), step = 5 mV         (455 m%)
+\o     dc: dc = 585 mV      (53.2 %), step = 5 mV         (455 m%)
+\o     dc: dc = 590 mV      (53.6 %), step = 5 mV         (455 m%)
+\o     dc: dc = 595 mV      (54.1 %), step = 5 mV         (455 m%)
+\o     dc: dc = 600 mV      (54.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 605 mV        (55 %), step = 5 mV         (455 m%)
+\o     dc: dc = 610 mV      (55.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 615 mV      (55.9 %), step = 5 mV         (455 m%)
+\o     dc: dc = 620 mV      (56.4 %), step = 5 mV         (455 m%)
+\o     dc: dc = 625 mV      (56.8 %), step = 5 mV         (455 m%)
+\o     dc: dc = 630 mV      (57.3 %), step = 5 mV         (455 m%)
+\o     dc: dc = 635 mV      (57.7 %), step = 5 mV         (455 m%)
+\o     dc: dc = 640 mV      (58.2 %), step = 5 mV         (455 m%)
+\o     dc: dc = 645 mV      (58.6 %), step = 5 mV         (455 m%)
+\o     dc: dc = 650 mV      (59.1 %), step = 5 mV         (455 m%)
+\o     dc: dc = 655 mV      (59.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 660 mV        (60 %), step = 5 mV         (455 m%)
+\o     dc: dc = 665 mV      (60.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 670 mV      (60.9 %), step = 5 mV         (455 m%)
+\o     dc: dc = 675 mV      (61.4 %), step = 5 mV         (455 m%)
+\o     dc: dc = 680 mV      (61.8 %), step = 5 mV         (455 m%)
+\o     dc: dc = 685 mV      (62.3 %), step = 5 mV         (455 m%)
+\o     dc: dc = 690 mV      (62.7 %), step = 5 mV         (455 m%)
+\o     dc: dc = 695 mV      (63.2 %), step = 5 mV         (455 m%)
+\o     dc: dc = 700 mV      (63.6 %), step = 5 mV         (455 m%)
+\o     dc: dc = 705 mV      (64.1 %), step = 5 mV         (455 m%)
+\o     dc: dc = 710 mV      (64.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 715 mV        (65 %), step = 5 mV         (455 m%)
+\o     dc: dc = 720 mV      (65.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 725 mV      (65.9 %), step = 5 mV         (455 m%)
+\o     dc: dc = 730 mV      (66.4 %), step = 5 mV         (455 m%)
+\o     dc: dc = 735 mV      (66.8 %), step = 5 mV         (455 m%)
+\o     dc: dc = 740 mV      (67.3 %), step = 5 mV         (455 m%)
+\o     dc: dc = 745 mV      (67.7 %), step = 5 mV         (455 m%)
+\o     dc: dc = 750 mV      (68.2 %), step = 5 mV         (455 m%)
+\o     dc: dc = 755 mV      (68.6 %), step = 5 mV         (455 m%)
+\o     dc: dc = 760 mV      (69.1 %), step = 5 mV         (455 m%)
+\o     dc: dc = 765 mV      (69.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 770 mV        (70 %), step = 5 mV         (455 m%)
+\o     dc: dc = 775 mV      (70.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 780 mV      (70.9 %), step = 5 mV         (455 m%)
+\o     dc: dc = 785 mV      (71.4 %), step = 5 mV         (455 m%)
+\o     dc: dc = 790 mV      (71.8 %), step = 5 mV         (455 m%)
+\o     dc: dc = 795 mV      (72.3 %), step = 5 mV         (455 m%)
+\o     dc: dc = 800 mV      (72.7 %), step = 5 mV         (455 m%)
+\o     dc: dc = 805 mV      (73.2 %), step = 5 mV         (455 m%)
+\o     dc: dc = 810 mV      (73.6 %), step = 5 mV         (455 m%)
+\o     dc: dc = 815 mV      (74.1 %), step = 5 mV         (455 m%)
+\o     dc: dc = 820 mV      (74.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 825 mV        (75 %), step = 5 mV         (455 m%)
+\o     dc: dc = 830 mV      (75.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 835 mV      (75.9 %), step = 5 mV         (455 m%)
+\o     dc: dc = 840 mV      (76.4 %), step = 5 mV         (455 m%)
+\o     dc: dc = 845 mV      (76.8 %), step = 5 mV         (455 m%)
+\o     dc: dc = 850 mV      (77.3 %), step = 5 mV         (455 m%)
+\o     dc: dc = 855 mV      (77.7 %), step = 5 mV         (455 m%)
+\o     dc: dc = 860 mV      (78.2 %), step = 5 mV         (455 m%)
+\o     dc: dc = 865 mV      (78.6 %), step = 5 mV         (455 m%)
+\o     dc: dc = 870 mV      (79.1 %), step = 5 mV         (455 m%)
+\o     dc: dc = 875 mV      (79.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 880 mV        (80 %), step = 5 mV         (455 m%)
+\o     dc: dc = 885 mV      (80.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 890 mV      (80.9 %), step = 5 mV         (455 m%)
+\o     dc: dc = 895 mV      (81.4 %), step = 5 mV         (455 m%)
+\o     dc: dc = 900 mV      (81.8 %), step = 5 mV         (455 m%)
+\o     dc: dc = 905 mV      (82.3 %), step = 5 mV         (455 m%)
+\o     dc: dc = 910 mV      (82.7 %), step = 5 mV         (455 m%)
+\o     dc: dc = 915 mV      (83.2 %), step = 5 mV         (455 m%)
+\o     dc: dc = 920 mV      (83.6 %), step = 5 mV         (455 m%)
+\o     dc: dc = 925 mV      (84.1 %), step = 5 mV         (455 m%)
+\o     dc: dc = 930 mV      (84.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 935 mV        (85 %), step = 5 mV         (455 m%)
+\o     dc: dc = 940 mV      (85.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 945 mV      (85.9 %), step = 5 mV         (455 m%)
+\o     dc: dc = 950 mV      (86.4 %), step = 5 mV         (455 m%)
+\o     dc: dc = 955 mV      (86.8 %), step = 5 mV         (455 m%)
+\o     dc: dc = 960 mV      (87.3 %), step = 5 mV         (455 m%)
+\o     dc: dc = 965 mV      (87.7 %), step = 5 mV         (455 m%)
+\o     dc: dc = 970 mV      (88.2 %), step = 5 mV         (455 m%)
+\o     dc: dc = 975 mV      (88.6 %), step = 5 mV         (455 m%)
+\o     dc: dc = 980 mV      (89.1 %), step = 5 mV         (455 m%)
+\o     dc: dc = 985 mV      (89.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 990 mV        (90 %), step = 5 mV         (455 m%)
+\o     dc: dc = 995 mV      (90.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 1 V         (90.9 %), step = 5 mV         (455 m%)
+\o     dc: dc = 1.005 V     (91.4 %), step = 5 mV         (455 m%)
+\o     dc: dc = 1.01 V      (91.8 %), step = 5 mV         (455 m%)
+\o     dc: dc = 1.015 V     (92.3 %), step = 5 mV         (455 m%)
+\o     dc: dc = 1.02 V      (92.7 %), step = 5 mV         (455 m%)
+\o     dc: dc = 1.025 V     (93.2 %), step = 5 mV         (455 m%)
+\o     dc: dc = 1.03 V      (93.6 %), step = 5 mV         (455 m%)
+\o     dc: dc = 1.035 V     (94.1 %), step = 5 mV         (455 m%)
+\o     dc: dc = 1.04 V      (94.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 1.045 V       (95 %), step = 5 mV         (455 m%)
+\o     dc: dc = 1.05 V      (95.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 1.055 V     (95.9 %), step = 5 mV         (455 m%)
+\o     dc: dc = 1.06 V      (96.4 %), step = 5 mV         (455 m%)
+\o     dc: dc = 1.065 V     (96.8 %), step = 5 mV         (455 m%)
+\o     dc: dc = 1.07 V      (97.3 %), step = 5 mV         (455 m%)
+\o     dc: dc = 1.075 V     (97.7 %), step = 5 mV         (455 m%)
+\o     dc: dc = 1.08 V      (98.2 %), step = 5 mV         (455 m%)
+\o     dc: dc = 1.085 V     (98.6 %), step = 5 mV         (455 m%)
+\o     dc: dc = 1.09 V      (99.1 %), step = 5 mV         (455 m%)
+\o     dc: dc = 1.095 V     (99.5 %), step = 5 mV         (455 m%)
+\o     dc: dc = 1.1 V        (100 %), step = 5 mV         (455 m%)
+\o 
+\o Maximum value achieved for any signal of each quantity: 
+\o V: V(VN) = 1.1 V
+\o I: I(V_BLB_turbo_m2:p) = 4.037 mA
+\o DC simulation time: CPU = 537.876 ms, elapsed = 209.333 ms.
+\o 
+\o Notice from spectre at dc = 1.1 V during DC analysis `dc'.
+\o     The value of parameter 'dc' has been reset to the original value 0.
+\o 
+\o Total time required for dc analysis `dc': CPU = 537.909 ms, elapsed = 209.364
+\o         ms.
+\o Time accumulated: CPU = 713.569 ms, elapsed = 1.34495 s.
+\o Peak resident memory used = 64.5 Mbytes.
+\o 
+\o modelParameter: writing model parameter values to rawfile.
+\o 
+\o Opening the PSF file results/psf/modelParameter.info ...
+\o element: writing instance parameter values to rawfile.
+\o 
+\o Opening the PSF file results/psf/element.info ...
+\o outputParameter: writing output parameter values to rawfile.
+\o 
+\o Opening the PSF file results/psf/outputParameter.info ...
+\o designParamVals: writing netlist parameters to rawfile.
+\o 
+\o Opening the PSFASCII file results/psf/designParamVals.info ...
+\o primitives: writing primitives to rawfile.
+\o 
+\o Opening the PSFASCII file results/psf/primitives.info.primitives ...
+\o subckts: writing subcircuits to rawfile.
+\o 
+\o Opening the PSFASCII file results/psf/subckts.info.subckts ...
+\o INFO (ADE-3071): Simulation completed successfully.
+\o reading simulation data...
+\o Loading viva.cxt 
+\o       ...successful.
+\t "/net/marysrock.ece.Virginia.EDU/maryisan/users/jrs6qe/test01/cell_sweep/results"
+\p > 
+\i selectResults( 'dc )
+\t stdobj@0x34ada050
+\p > 
+\i ;; beta=1.00 gamma=1.00
+\i qb_0_b100_g100 = value(v("QB_b100_g100") 0.0)
+\t 1.099954
+\p > 
+\i qb_vdd_b100_g100 = value(v("QB_b100_g100") 1.1)
+\t 0.2544396
+\p > 
+\i q_0_b100_g100 = value(v("Q_b100_g100") 0.0)
+\t 1.099954
+\p > 
+\i q_vdd_b100_g100 = value(v("Q_b100_g100") 1.1)
+\t 0.2544396
+\p > 
+\i trip_r_b100_g100 = cross(v("QB_b100_g100") 0.55 1 'falling)
+\t 0.565545
+\p > 
+\i trip_l_b100_g100 = cross(v("Q_b100_g100") 0.55 1 'falling)
+\t 0.565545
+\p > 
+\i printf("###VTC,1.00,1.00,135.0,135.0,%g,%g,%g,%g,%g,%g\n" qb_0_b100_g100 qb_vdd_b100_g100 q_0_b100_g100 q_vdd_b100_g100 trip_r_b100_g100 trip_l_b100_g100)
+\o ###VTC,1.00,1.00,135.0,135.0,1.09995,0.25444,1.09995,0.25444,0.565545,0.565545
+\t t
+\p > 
+\i ;; beta=1.00 gamma=1.25
+\i qb_0_b100_g125 = value(v("QB_b100_g125") 0.0)
+\t 1.099942
+\p > 
+\i qb_vdd_b100_g125 = value(v("QB_b100_g125") 1.1)
+\t 0.2544366
+\p > 
+\i q_0_b100_g125 = value(v("Q_b100_g125") 0.0)
+\t 1.099942
+\p > 
+\i q_vdd_b100_g125 = value(v("Q_b100_g125") 1.1)
+\t 0.2544366
+\p > 
+\i trip_r_b100_g125 = cross(v("QB_b100_g125") 0.55 1 'falling)
+\t 0.546985
+\p > 
+\i trip_l_b100_g125 = cross(v("Q_b100_g125") 0.55 1 'falling)
+\t 0.546985
+\p > 
+\i printf("###VTC,1.00,1.25,135.0,108.0,%g,%g,%g,%g,%g,%g\n" qb_0_b100_g125 qb_vdd_b100_g125 q_0_b100_g125 q_vdd_b100_g125 trip_r_b100_g125 trip_l_b100_g125)
+\o ###VTC,1.00,1.25,135.0,108.0,1.09994,0.254437,1.09994,0.254437,0.546985,0.546985
+\t t
+\p > 
+\i ;; beta=1.00 gamma=1.50
+\i qb_0_b100_g150 = value(v("QB_b100_g150") 0.0)
+\t 1.09993
+\p > 
+\i qb_vdd_b100_g150 = value(v("QB_b100_g150") 1.1)
+\t 0.2544346
+\p > 
+\i q_0_b100_g150 = value(v("Q_b100_g150") 0.0)
+\t 1.09993
+\p > 
+\i q_vdd_b100_g150 = value(v("Q_b100_g150") 1.1)
+\t 0.2544346
+\p > 
+\i trip_r_b100_g150 = cross(v("QB_b100_g150") 0.55 1 'falling)
+\t 0.5327102
+\p > 
+\i trip_l_b100_g150 = cross(v("Q_b100_g150") 0.55 1 'falling)
+\t 0.5327102
+\p > 
+\i printf("###VTC,1.00,1.50,135.0,90.0,%g,%g,%g,%g,%g,%g\n" qb_0_b100_g150 qb_vdd_b100_g150 q_0_b100_g150 q_vdd_b100_g150 trip_r_b100_g150 trip_l_b100_g150)
+\o ###VTC,1.00,1.50,135.0,90.0,1.09993,0.254435,1.09993,0.254435,0.53271,0.53271
+\t t
+\p > 
+\i ;; beta=1.00 gamma=2.00
+\i qb_0_b100_g200 = value(v("QB_b100_g200") 0.0)
+\t 1.099905
+\p > 
+\i qb_vdd_b100_g200 = value(v("QB_b100_g200") 1.1)
+\t 0.254432
+\p > 
+\i q_0_b100_g200 = value(v("Q_b100_g200") 0.0)
+\t 1.099905
+\p > 
+\i q_vdd_b100_g200 = value(v("Q_b100_g200") 1.1)
+\t 0.254432
+\p > 
+\i trip_r_b100_g200 = cross(v("QB_b100_g200") 0.55 1 'falling)
+\t 0.5121115
+\p > 
+\i trip_l_b100_g200 = cross(v("Q_b100_g200") 0.55 1 'falling)
+\t 0.5121115
+\p > 
+\i printf("###VTC,1.00,2.00,135.0,67.5,%g,%g,%g,%g,%g,%g\n" qb_0_b100_g200 qb_vdd_b100_g200 q_0_b100_g200 q_vdd_b100_g200 trip_r_b100_g200 trip_l_b100_g200)
+\o ###VTC,1.00,2.00,135.0,67.5,1.0999,0.254432,1.0999,0.254432,0.512112,0.512112
+\t t
+\p > 
+\i ;; beta=1.00 gamma=2.50
+\i qb_0_b100_g250 = value(v("QB_b100_g250") 0.0)
+\t 1.099878
+\p > 
+\i qb_vdd_b100_g250 = value(v("QB_b100_g250") 1.1)
+\t 0.2544305
+\p > 
+\i q_0_b100_g250 = value(v("Q_b100_g250") 0.0)
+\t 1.099878
+\p > 
+\i q_vdd_b100_g250 = value(v("Q_b100_g250") 1.1)
+\t 0.2544305
+\p > 
+\i trip_r_b100_g250 = cross(v("QB_b100_g250") 0.55 1 'falling)
+\t 0.4978907
+\p > 
+\i trip_l_b100_g250 = cross(v("Q_b100_g250") 0.55 1 'falling)
+\t 0.4978907
+\p > 
+\i printf("###VTC,1.00,2.50,135.0,54.0,%g,%g,%g,%g,%g,%g\n" qb_0_b100_g250 qb_vdd_b100_g250 q_0_b100_g250 q_vdd_b100_g250 trip_r_b100_g250 trip_l_b100_g250)
+\o ###VTC,1.00,2.50,135.0,54.0,1.09988,0.254431,1.09988,0.254431,0.497891,0.497891
+\t t
+\p > 
+\i ;; beta=1.33 gamma=1.00
+\i qb_0_b133_g100 = value(v("QB_b133_g100") 0.0)
+\t 1.099938
+\p > 
+\i qb_vdd_b133_g100 = value(v("QB_b133_g100") 1.1)
+\t 0.2049429
+\p > 
+\i q_0_b133_g100 = value(v("Q_b133_g100") 0.0)
+\t 1.099938
+\p > 
+\i q_vdd_b133_g100 = value(v("Q_b133_g100") 1.1)
+\t 0.2049429
+\p > 
+\i trip_r_b133_g100 = cross(v("QB_b133_g100") 0.55 1 'falling)
+\t 0.5220243
+\p > 
+\i trip_l_b133_g100 = cross(v("Q_b133_g100") 0.55 1 'falling)
+\t 0.5220243
+\p > 
+\i printf("###VTC,1.33,1.00,179.6,135.0,%g,%g,%g,%g,%g,%g\n" qb_0_b133_g100 qb_vdd_b133_g100 q_0_b133_g100 q_vdd_b133_g100 trip_r_b133_g100 trip_l_b133_g100)
+\o ###VTC,1.33,1.00,179.6,135.0,1.09994,0.204943,1.09994,0.204943,0.522024,0.522024
+\t t
+\p > 
+\i ;; beta=1.33 gamma=1.25
+\i qb_0_b133_g125 = value(v("QB_b133_g125") 0.0)
+\t 1.099922
+\p > 
+\i qb_vdd_b133_g125 = value(v("QB_b133_g125") 1.1)
+\t 0.2049402
+\p > 
+\i q_0_b133_g125 = value(v("Q_b133_g125") 0.0)
+\t 1.099922
+\p > 
+\i q_vdd_b133_g125 = value(v("Q_b133_g125") 1.1)
+\t 0.2049402
+\p > 
+\i trip_r_b133_g125 = cross(v("QB_b133_g125") 0.55 1 'falling)
+\t 0.5038642
+\p > 
+\i trip_l_b133_g125 = cross(v("Q_b133_g125") 0.55 1 'falling)
+\t 0.5038642
+\p > 
+\i printf("###VTC,1.33,1.25,179.6,108.0,%g,%g,%g,%g,%g,%g\n" qb_0_b133_g125 qb_vdd_b133_g125 q_0_b133_g125 q_vdd_b133_g125 trip_r_b133_g125 trip_l_b133_g125)
+\o ###VTC,1.33,1.25,179.6,108.0,1.09992,0.20494,1.09992,0.20494,0.503864,0.503864
+\t t
+\p > 
+\i ;; beta=1.33 gamma=1.50
+\i qb_0_b133_g150 = value(v("QB_b133_g150") 0.0)
+\t 1.099906
+\p > 
+\i qb_vdd_b133_g150 = value(v("QB_b133_g150") 1.1)
+\t 0.2049384
+\p > 
+\i q_0_b133_g150 = value(v("Q_b133_g150") 0.0)
+\t 1.099906
+\p > 
+\i q_vdd_b133_g150 = value(v("Q_b133_g150") 1.1)
+\t 0.2049384
+\p > 
+\i trip_r_b133_g150 = cross(v("QB_b133_g150") 0.55 1 'falling)
+\t 0.4901504
+\p > 
+\i trip_l_b133_g150 = cross(v("Q_b133_g150") 0.55 1 'falling)
+\t 0.4901504
+\p > 
+\i printf("###VTC,1.33,1.50,179.6,90.0,%g,%g,%g,%g,%g,%g\n" qb_0_b133_g150 qb_vdd_b133_g150 q_0_b133_g150 q_vdd_b133_g150 trip_r_b133_g150 trip_l_b133_g150)
+\o ###VTC,1.33,1.50,179.6,90.0,1.09991,0.204938,1.09991,0.204938,0.49015,0.49015
+\t t
+\p > 
+\i ;; beta=1.33 gamma=2.00
+\i qb_0_b133_g200 = value(v("QB_b133_g200") 0.0)
+\t 1.099871
+\p > 
+\i qb_vdd_b133_g200 = value(v("QB_b133_g200") 1.1)
+\t 0.2049361
+\p > 
+\i q_0_b133_g200 = value(v("Q_b133_g200") 0.0)
+\t 1.099871
+\p > 
+\i q_vdd_b133_g200 = value(v("Q_b133_g200") 1.1)
+\t 0.2049361
+\p > 
+\i trip_r_b133_g200 = cross(v("QB_b133_g200") 0.55 1 'falling)
+\t 0.4707141
+\p > 
+\i trip_l_b133_g200 = cross(v("Q_b133_g200") 0.55 1 'falling)
+\t 0.4707141
+\p > 
+\i printf("###VTC,1.33,2.00,179.6,67.5,%g,%g,%g,%g,%g,%g\n" qb_0_b133_g200 qb_vdd_b133_g200 q_0_b133_g200 q_vdd_b133_g200 trip_r_b133_g200 trip_l_b133_g200)
+\o ###VTC,1.33,2.00,179.6,67.5,1.09987,0.204936,1.09987,0.204936,0.470714,0.470714
+\t t
+\p > 
+\i ;; beta=1.33 gamma=2.50
+\i qb_0_b133_g250 = value(v("QB_b133_g250") 0.0)
+\t 1.099835
+\p > 
+\i qb_vdd_b133_g250 = value(v("QB_b133_g250") 1.1)
+\t 0.2049348
+\p > 
+\i q_0_b133_g250 = value(v("Q_b133_g250") 0.0)
+\t 1.099835
+\p > 
+\i q_vdd_b133_g250 = value(v("Q_b133_g250") 1.1)
+\t 0.2049348
+\p > 
+\i trip_r_b133_g250 = cross(v("QB_b133_g250") 0.55 1 'falling)
+\t 0.4574992
+\p > 
+\i trip_l_b133_g250 = cross(v("Q_b133_g250") 0.55 1 'falling)
+\t 0.4574992
+\p > 
+\i printf("###VTC,1.33,2.50,179.6,54.0,%g,%g,%g,%g,%g,%g\n" qb_0_b133_g250 qb_vdd_b133_g250 q_0_b133_g250 q_vdd_b133_g250 trip_r_b133_g250 trip_l_b133_g250)
+\o ###VTC,1.33,2.50,179.6,54.0,1.09984,0.204935,1.09984,0.204935,0.457499,0.457499
+\t t
+\p > 
+\i ;; beta=1.50 gamma=1.00
+\i qb_0_b150_g100 = value(v("QB_b150_g100") 0.0)
+\t 1.09993
+\p > 
+\i qb_vdd_b150_g100 = value(v("QB_b150_g100") 1.1)
+\t 0.1861063
+\p > 
+\i q_0_b150_g100 = value(v("Q_b150_g100") 0.0)
+\t 1.09993
+\p > 
+\i q_vdd_b150_g100 = value(v("Q_b150_g100") 1.1)
+\t 0.1861063
+\p > 
+\i trip_r_b150_g100 = cross(v("QB_b150_g100") 0.55 1 'falling)
+\t 0.5051352
+\p > 
+\i trip_l_b150_g100 = cross(v("Q_b150_g100") 0.55 1 'falling)
+\t 0.5051352
+\p > 
+\i printf("###VTC,1.50,1.00,202.5,135.0,%g,%g,%g,%g,%g,%g\n" qb_0_b150_g100 qb_vdd_b150_g100 q_0_b150_g100 q_vdd_b150_g100 trip_r_b150_g100 trip_l_b150_g100)
+\o ###VTC,1.50,1.00,202.5,135.0,1.09993,0.186106,1.09993,0.186106,0.505135,0.505135
+\t t
+\p > 
+\i ;; beta=1.50 gamma=1.25
+\i qb_0_b150_g125 = value(v("QB_b150_g125") 0.0)
+\t 1.099912
+\p > 
+\i qb_vdd_b150_g125 = value(v("QB_b150_g125") 1.1)
+\t 0.1861037
+\p > 
+\i q_0_b150_g125 = value(v("Q_b150_g125") 0.0)
+\t 1.099912
+\p > 
+\i q_vdd_b150_g125 = value(v("Q_b150_g125") 1.1)
+\t 0.1861037
+\p > 
+\i trip_r_b150_g125 = cross(v("QB_b150_g125") 0.55 1 'falling)
+\t 0.4873895
+\p > 
+\i trip_l_b150_g125 = cross(v("Q_b150_g125") 0.55 1 'falling)
+\t 0.4873895
+\p > 
+\i printf("###VTC,1.50,1.25,202.5,108.0,%g,%g,%g,%g,%g,%g\n" qb_0_b150_g125 qb_vdd_b150_g125 q_0_b150_g125 q_vdd_b150_g125 trip_r_b150_g125 trip_l_b150_g125)
+\o ###VTC,1.50,1.25,202.5,108.0,1.09991,0.186104,1.09991,0.186104,0.48739,0.48739
+\t t
+\p > 
+\i ;; beta=1.50 gamma=1.50
+\i qb_0_b150_g150 = value(v("QB_b150_g150") 0.0)
+\t 1.099893
+\p > 
+\i qb_vdd_b150_g150 = value(v("QB_b150_g150") 1.1)
+\t 0.186102
+\p > 
+\i q_0_b150_g150 = value(v("Q_b150_g150") 0.0)
+\t 1.099893
+\p > 
+\i q_vdd_b150_g150 = value(v("Q_b150_g150") 1.1)
+\t 0.186102
+\p > 
+\i trip_r_b150_g150 = cross(v("QB_b150_g150") 0.55 1 'falling)
+\t 0.4740605
+\p > 
+\i trip_l_b150_g150 = cross(v("Q_b150_g150") 0.55 1 'falling)
+\t 0.4740605
+\p > 
+\i printf("###VTC,1.50,1.50,202.5,90.0,%g,%g,%g,%g,%g,%g\n" qb_0_b150_g150 qb_vdd_b150_g150 q_0_b150_g150 q_vdd_b150_g150 trip_r_b150_g150 trip_l_b150_g150)
+\o ###VTC,1.50,1.50,202.5,90.0,1.09989,0.186102,1.09989,0.186102,0.474061,0.474061
+\t t
+\p > 
+\i ;; beta=1.50 gamma=2.00
+\i qb_0_b150_g200 = value(v("QB_b150_g200") 0.0)
+\t 1.099854
+\p > 
+\i qb_vdd_b150_g200 = value(v("QB_b150_g200") 1.1)
+\t 0.1860998
+\p > 
+\i q_0_b150_g200 = value(v("Q_b150_g200") 0.0)
+\t 1.099854
+\p > 
+\i q_vdd_b150_g200 = value(v("Q_b150_g200") 1.1)
+\t 0.1860998
+\p > 
+\i trip_r_b150_g200 = cross(v("QB_b150_g200") 0.55 1 'falling)
+\t 0.4552588
+\p > 
+\i trip_l_b150_g200 = cross(v("Q_b150_g200") 0.55 1 'falling)
+\t 0.4552588
+\p > 
+\i printf("###VTC,1.50,2.00,202.5,67.5,%g,%g,%g,%g,%g,%g\n" qb_0_b150_g200 qb_vdd_b150_g200 q_0_b150_g200 q_vdd_b150_g200 trip_r_b150_g200 trip_l_b150_g200)
+\o ###VTC,1.50,2.00,202.5,67.5,1.09985,0.1861,1.09985,0.1861,0.455259,0.455259
+\t t
+\p > 
+\i ;; beta=1.50 gamma=2.50
+\i qb_0_b150_g250 = value(v("QB_b150_g250") 0.0)
+\t 1.099813
+\p > 
+\i qb_vdd_b150_g250 = value(v("QB_b150_g250") 1.1)
+\t 0.1860985
+\p > 
+\i q_0_b150_g250 = value(v("Q_b150_g250") 0.0)
+\t 1.099813
+\p > 
+\i q_vdd_b150_g250 = value(v("Q_b150_g250") 1.1)
+\t 0.1860985
+\p > 
+\i trip_r_b150_g250 = cross(v("QB_b150_g250") 0.55 1 'falling)
+\t 0.4425353
+\p > 
+\i trip_l_b150_g250 = cross(v("Q_b150_g250") 0.55 1 'falling)
+\t 0.4425353
+\p > 
+\i printf("###VTC,1.50,2.50,202.5,54.0,%g,%g,%g,%g,%g,%g\n" qb_0_b150_g250 qb_vdd_b150_g250 q_0_b150_g250 q_vdd_b150_g250 trip_r_b150_g250 trip_l_b150_g250)
+\o ###VTC,1.50,2.50,202.5,54.0,1.09981,0.186099,1.09981,0.186099,0.442535,0.442535
+\t t
+\p > 
+\i ;; beta=2.00 gamma=1.00
+\i qb_0_b200_g100 = value(v("QB_b200_g100") 0.0)
+\t 1.099906
+\p > 
+\i qb_vdd_b200_g100 = value(v("QB_b200_g100") 1.1)
+\t 0.1461229
+\p > 
+\i q_0_b200_g100 = value(v("Q_b200_g100") 0.0)
+\t 1.099906
+\p > 
+\i q_vdd_b200_g100 = value(v("Q_b200_g100") 1.1)
+\t 0.1461229
+\p > 
+\i trip_r_b200_g100 = cross(v("QB_b200_g100") 0.55 1 'falling)
+\t 0.4680827
+\p > 
+\i trip_l_b200_g100 = cross(v("Q_b200_g100") 0.55 1 'falling)
+\t 0.4680827
+\p > 
+\i printf("###VTC,2.00,1.00,270.0,135.0,%g,%g,%g,%g,%g,%g\n" qb_0_b200_g100 qb_vdd_b200_g100 q_0_b200_g100 q_vdd_b200_g100 trip_r_b200_g100 trip_l_b200_g100)
+\o ###VTC,2.00,1.00,270.0,135.0,1.09991,0.146123,1.09991,0.146123,0.468083,0.468083
+\t t
+\p > 
+\i ;; beta=2.00 gamma=1.25
+\i qb_0_b200_g125 = value(v("QB_b200_g125") 0.0)
+\t 1.099881
+\p > 
+\i qb_vdd_b200_g125 = value(v("QB_b200_g125") 1.1)
+\t 0.1461206
+\p > 
+\i q_0_b200_g125 = value(v("Q_b200_g125") 0.0)
+\t 1.099881
+\p > 
+\i q_vdd_b200_g125 = value(v("Q_b200_g125") 1.1)
+\t 0.1461206
+\p > 
+\i trip_r_b200_g125 = cross(v("QB_b200_g125") 0.55 1 'falling)
+\t 0.4515972
+\p > 
+\i trip_l_b200_g125 = cross(v("Q_b200_g125") 0.55 1 'falling)
+\t 0.4515972
+\p > 
+\i printf("###VTC,2.00,1.25,270.0,108.0,%g,%g,%g,%g,%g,%g\n" qb_0_b200_g125 qb_vdd_b200_g125 q_0_b200_g125 q_vdd_b200_g125 trip_r_b200_g125 trip_l_b200_g125)
+\o ###VTC,2.00,1.25,270.0,108.0,1.09988,0.146121,1.09988,0.146121,0.451597,0.451597
+\t t
+\p > 
+\i ;; beta=2.00 gamma=1.50
+\i qb_0_b200_g150 = value(v("QB_b200_g150") 0.0)
+\t 1.099856
+\p > 
+\i qb_vdd_b200_g150 = value(v("QB_b200_g150") 1.1)
+\t 0.1461192
+\p > 
+\i q_0_b200_g150 = value(v("Q_b200_g150") 0.0)
+\t 1.099856
+\p > 
+\i q_vdd_b200_g150 = value(v("Q_b200_g150") 1.1)
+\t 0.1461192
+\p > 
+\i trip_r_b200_g150 = cross(v("QB_b200_g150") 0.55 1 'falling)
+\t 0.4393458
+\p > 
+\i trip_l_b200_g150 = cross(v("Q_b200_g150") 0.55 1 'falling)
+\t 0.4393458
+\p > 
+\i printf("###VTC,2.00,1.50,270.0,90.0,%g,%g,%g,%g,%g,%g\n" qb_0_b200_g150 qb_vdd_b200_g150 q_0_b200_g150 q_vdd_b200_g150 trip_r_b200_g150 trip_l_b200_g150)
+\o ###VTC,2.00,1.50,270.0,90.0,1.09986,0.146119,1.09986,0.146119,0.439346,0.439346
+\t t
+\p > 
+\i ;; beta=2.00 gamma=2.00
+\i qb_0_b200_g200 = value(v("QB_b200_g200") 0.0)
+\t 1.099804
+\p > 
+\i qb_vdd_b200_g200 = value(v("QB_b200_g200") 1.1)
+\t 0.1461173
+\p > 
+\i q_0_b200_g200 = value(v("Q_b200_g200") 0.0)
+\t 1.099804
+\p > 
+\i q_vdd_b200_g200 = value(v("Q_b200_g200") 1.1)
+\t 0.1461173
+\p > 
+\i trip_r_b200_g200 = cross(v("QB_b200_g200") 0.55 1 'falling)
+\t 0.4222072
+\p > 
+\i trip_l_b200_g200 = cross(v("Q_b200_g200") 0.55 1 'falling)
+\t 0.4222072
+\p > 
+\i printf("###VTC,2.00,2.00,270.0,67.5,%g,%g,%g,%g,%g,%g\n" qb_0_b200_g200 qb_vdd_b200_g200 q_0_b200_g200 q_vdd_b200_g200 trip_r_b200_g200 trip_l_b200_g200)
+\o ###VTC,2.00,2.00,270.0,67.5,1.0998,0.146117,1.0998,0.146117,0.422207,0.422207
+\t t
+\p > 
+\i ;; beta=2.00 gamma=2.50
+\i qb_0_b200_g250 = value(v("QB_b200_g250") 0.0)
+\t 1.099748
+\p > 
+\i qb_vdd_b200_g250 = value(v("QB_b200_g250") 1.1)
+\t 0.1461162
+\p > 
+\i q_0_b200_g250 = value(v("Q_b200_g250") 0.0)
+\t 1.099748
+\p > 
+\i q_vdd_b200_g250 = value(v("Q_b200_g250") 1.1)
+\t 0.1461162
+\p > 
+\i trip_r_b200_g250 = cross(v("QB_b200_g250") 0.55 1 'falling)
+\t 0.4106552
+\p > 
+\i trip_l_b200_g250 = cross(v("Q_b200_g250") 0.55 1 'falling)
+\t 0.4106552
+\p > 
+\i printf("###VTC,2.00,2.50,270.0,54.0,%g,%g,%g,%g,%g,%g\n" qb_0_b200_g250 qb_vdd_b200_g250 q_0_b200_g250 q_vdd_b200_g250 trip_r_b200_g250 trip_l_b200_g250)
+\o ###VTC,2.00,2.50,270.0,54.0,1.09975,0.146116,1.09975,0.146116,0.410655,0.410655
+\t t
+\p > 
+\i ;; beta=2.50 gamma=1.00
+\i qb_0_b250_g100 = value(v("QB_b250_g100") 0.0)
+\t 1.099882
+\p > 
+\i qb_vdd_b250_g100 = value(v("QB_b250_g100") 1.1)
+\t 0.1201011
+\p > 
+\i q_0_b250_g100 = value(v("Q_b250_g100") 0.0)
+\t 1.099882
+\p > 
+\i q_vdd_b250_g100 = value(v("Q_b250_g100") 1.1)
+\t 0.1201011
+\p > 
+\i trip_r_b250_g100 = cross(v("QB_b250_g100") 0.55 1 'falling)
+\t 0.4424802
+\p > 
+\i trip_l_b250_g100 = cross(v("Q_b250_g100") 0.55 1 'falling)
+\t 0.4424802
+\p > 
+\i printf("###VTC,2.50,1.00,337.5,135.0,%g,%g,%g,%g,%g,%g\n" qb_0_b250_g100 qb_vdd_b250_g100 q_0_b250_g100 q_vdd_b250_g100 trip_r_b250_g100 trip_l_b250_g100)
+\o ###VTC,2.50,1.00,337.5,135.0,1.09988,0.120101,1.09988,0.120101,0.44248,0.44248
+\t t
+\p > 
+\i ;; beta=2.50 gamma=1.25
+\i qb_0_b250_g125 = value(v("QB_b250_g125") 0.0)
+\t 1.099851
+\p > 
+\i qb_vdd_b250_g125 = value(v("QB_b250_g125") 1.1)
+\t 0.1200992
+\p > 
+\i q_0_b250_g125 = value(v("Q_b250_g125") 0.0)
+\t 1.099851
+\p > 
+\i q_vdd_b250_g125 = value(v("Q_b250_g125") 1.1)
+\t 0.1200992
+\p > 
+\i trip_r_b250_g125 = cross(v("QB_b250_g125") 0.55 1 'falling)
+\t 0.4271115
+\p > 
+\i trip_l_b250_g125 = cross(v("Q_b250_g125") 0.55 1 'falling)
+\t 0.4271115
+\p > 
+\i printf("###VTC,2.50,1.25,337.5,108.0,%g,%g,%g,%g,%g,%g\n" qb_0_b250_g125 qb_vdd_b250_g125 q_0_b250_g125 q_vdd_b250_g125 trip_r_b250_g125 trip_l_b250_g125)
+\o ###VTC,2.50,1.25,337.5,108.0,1.09985,0.120099,1.09985,0.120099,0.427112,0.427112
+\t t
+\p > 
+\i ;; beta=2.50 gamma=1.50
+\i qb_0_b250_g150 = value(v("QB_b250_g150") 0.0)
+\t 1.099819
+\p > 
+\i qb_vdd_b250_g150 = value(v("QB_b250_g150") 1.1)
+\t 0.1200979
+\p > 
+\i q_0_b250_g150 = value(v("Q_b250_g150") 0.0)
+\t 1.099819
+\p > 
+\i q_vdd_b250_g150 = value(v("Q_b250_g150") 1.1)
+\t 0.1200979
+\p > 
+\i trip_r_b250_g150 = cross(v("QB_b250_g150") 0.55 1 'falling)
+\t 0.415733
+\p > 
+\i trip_l_b250_g150 = cross(v("Q_b250_g150") 0.55 1 'falling)
+\t 0.415733
+\p > 
+\i printf("###VTC,2.50,1.50,337.5,90.0,%g,%g,%g,%g,%g,%g\n" qb_0_b250_g150 qb_vdd_b250_g150 q_0_b250_g150 q_vdd_b250_g150 trip_r_b250_g150 trip_l_b250_g150)
+\o ###VTC,2.50,1.50,337.5,90.0,1.09982,0.120098,1.09982,0.120098,0.415733,0.415733
+\t t
+\p > 
+\i ;; beta=2.50 gamma=2.00
+\i qb_0_b250_g200 = value(v("QB_b250_g200") 0.0)
+\t 1.099753
+\p > 
+\i qb_vdd_b250_g200 = value(v("QB_b250_g200") 1.1)
+\t 0.1200963
+\p > 
+\i q_0_b250_g200 = value(v("Q_b250_g200") 0.0)
+\t 1.099753
+\p > 
+\i q_vdd_b250_g200 = value(v("Q_b250_g200") 1.1)
+\t 0.1200963
+\p > 
+\i trip_r_b250_g200 = cross(v("QB_b250_g200") 0.55 1 'falling)
+\t 0.3998459
+\p > 
+\i trip_l_b250_g200 = cross(v("Q_b250_g200") 0.55 1 'falling)
+\t 0.3998459
+\p > 
+\i printf("###VTC,2.50,2.00,337.5,67.5,%g,%g,%g,%g,%g,%g\n" qb_0_b250_g200 qb_vdd_b250_g200 q_0_b250_g200 q_vdd_b250_g200 trip_r_b250_g200 trip_l_b250_g200)
+\o ###VTC,2.50,2.00,337.5,67.5,1.09975,0.120096,1.09975,0.120096,0.399846,0.399846
+\t t
+\p > 
+\i ;; beta=2.50 gamma=2.50
+\i qb_0_b250_g250 = value(v("QB_b250_g250") 0.0)
+\t 1.099684
+\p > 
+\i qb_vdd_b250_g250 = value(v("QB_b250_g250") 1.1)
+\t 0.1200953
+\p > 
+\i q_0_b250_g250 = value(v("Q_b250_g250") 0.0)
+\t 1.099684
+\p > 
+\i q_vdd_b250_g250 = value(v("Q_b250_g250") 1.1)
+\t 0.1200953
+\p > 
+\i trip_r_b250_g250 = cross(v("QB_b250_g250") 0.55 1 'falling)
+\t 0.3891531
+\p > 
+\i trip_l_b250_g250 = cross(v("Q_b250_g250") 0.55 1 'falling)
+\t 0.3891531
+\p > 
+\i printf("###VTC,2.50,2.50,337.5,54.0,%g,%g,%g,%g,%g,%g\n" qb_0_b250_g250 qb_vdd_b250_g250 q_0_b250_g250 q_vdd_b250_g250 trip_r_b250_g250 trip_l_b250_g250)
+\o ###VTC,2.50,2.50,337.5,54.0,1.09968,0.120095,1.09968,0.120095,0.389153,0.389153
+\t t
+\p > 
+\i ;; beta=3.00 gamma=1.00
+\i qb_0_b300_g100 = value(v("QB_b300_g100") 0.0)
+\t 1.099857
+\p > 
+\i qb_vdd_b300_g100 = value(v("QB_b300_g100") 1.1)
+\t 0.1018775
+\p > 
+\i q_0_b300_g100 = value(v("Q_b300_g100") 0.0)
+\t 1.099857
+\p > 
+\i q_vdd_b300_g100 = value(v("Q_b300_g100") 1.1)
+\t 0.1018775
+\p > 
+\i trip_r_b300_g100 = cross(v("QB_b300_g100") 0.55 1 'falling)
+\t 0.4234214
+\p > 
+\i trip_l_b300_g100 = cross(v("Q_b300_g100") 0.55 1 'falling)
+\t 0.4234214
+\p > 
+\i printf("###VTC,3.00,1.00,405.0,135.0,%g,%g,%g,%g,%g,%g\n" qb_0_b300_g100 qb_vdd_b300_g100 q_0_b300_g100 q_vdd_b300_g100 trip_r_b300_g100 trip_l_b300_g100)
+\o ###VTC,3.00,1.00,405.0,135.0,1.09986,0.101878,1.09986,0.101878,0.423421,0.423421
+\t t
+\p > 
+\i ;; beta=3.00 gamma=1.25
+\i qb_0_b300_g125 = value(v("QB_b300_g125") 0.0)
+\t 1.09982
+\p > 
+\i qb_vdd_b300_g125 = value(v("QB_b300_g125") 1.1)
+\t 0.1018758
+\p > 
+\i q_0_b300_g125 = value(v("Q_b300_g125") 0.0)
+\t 1.09982
+\p > 
+\i q_vdd_b300_g125 = value(v("Q_b300_g125") 1.1)
+\t 0.1018758
+\p > 
+\i trip_r_b300_g125 = cross(v("QB_b300_g125") 0.55 1 'falling)
+\t 0.4089603
+\p > 
+\i trip_l_b300_g125 = cross(v("Q_b300_g125") 0.55 1 'falling)
+\t 0.4089603
+\p > 
+\i printf("###VTC,3.00,1.25,405.0,108.0,%g,%g,%g,%g,%g,%g\n" qb_0_b300_g125 qb_vdd_b300_g125 q_0_b300_g125 q_vdd_b300_g125 trip_r_b300_g125 trip_l_b300_g125)
+\o ###VTC,3.00,1.25,405.0,108.0,1.09982,0.101876,1.09982,0.101876,0.40896,0.40896
+\t t
+\p > 
+\i ;; beta=3.00 gamma=1.50
+\i qb_0_b300_g150 = value(v("QB_b300_g150") 0.0)
+\t 1.099782
+\p > 
+\i qb_vdd_b300_g150 = value(v("QB_b300_g150") 1.1)
+\t 0.1018747
+\p > 
+\i q_0_b300_g150 = value(v("Q_b300_g150") 0.0)
+\t 1.099782
+\p > 
+\i q_vdd_b300_g150 = value(v("Q_b300_g150") 1.1)
+\t 0.1018747
+\p > 
+\i trip_r_b300_g150 = cross(v("QB_b300_g150") 0.55 1 'falling)
+\t 0.398274
+\p > 
+\i trip_l_b300_g150 = cross(v("Q_b300_g150") 0.55 1 'falling)
+\t 0.398274
+\p > 
+\i printf("###VTC,3.00,1.50,405.0,90.0,%g,%g,%g,%g,%g,%g\n" qb_0_b300_g150 qb_vdd_b300_g150 q_0_b300_g150 q_vdd_b300_g150 trip_r_b300_g150 trip_l_b300_g150)
+\o ###VTC,3.00,1.50,405.0,90.0,1.09978,0.101875,1.09978,0.101875,0.398274,0.398274
+\t t
+\p > 
+\i ;; beta=3.00 gamma=2.00
+\i qb_0_b300_g200 = value(v("QB_b300_g200") 0.0)
+\t 1.099702
+\p > 
+\i qb_vdd_b300_g200 = value(v("QB_b300_g200") 1.1)
+\t 0.1018733
+\p > 
+\i q_0_b300_g200 = value(v("Q_b300_g200") 0.0)
+\t 1.099702
+\p > 
+\i q_vdd_b300_g200 = value(v("Q_b300_g200") 1.1)
+\t 0.1018733
+\p > 
+\i trip_r_b300_g200 = cross(v("QB_b300_g200") 0.55 1 'falling)
+\t 0.3833422
+\p > 
+\i trip_l_b300_g200 = cross(v("Q_b300_g200") 0.55 1 'falling)
+\t 0.3833422
+\p > 
+\i printf("###VTC,3.00,2.00,405.0,67.5,%g,%g,%g,%g,%g,%g\n" qb_0_b300_g200 qb_vdd_b300_g200 q_0_b300_g200 q_vdd_b300_g200 trip_r_b300_g200 trip_l_b300_g200)
+\o ###VTC,3.00,2.00,405.0,67.5,1.0997,0.101873,1.0997,0.101873,0.383342,0.383342
+\t t
+\p > 
+\i ;; beta=3.00 gamma=2.50
+\i qb_0_b300_g250 = value(v("QB_b300_g250") 0.0)
+\t 1.099619
+\p > 
+\i qb_vdd_b300_g250 = value(v("QB_b300_g250") 1.1)
+\t 0.1018724
+\p > 
+\i q_0_b300_g250 = value(v("Q_b300_g250") 0.0)
+\t 1.099619
+\p > 
+\i q_vdd_b300_g250 = value(v("Q_b300_g250") 1.1)
+\t 0.1018724
+\p > 
+\i trip_r_b300_g250 = cross(v("QB_b300_g250") 0.55 1 'falling)
+\t 0.3732742
+\p > 
+\i trip_l_b300_g250 = cross(v("Q_b300_g250") 0.55 1 'falling)
+\t 0.3732742
+\p > 
+\i printf("###VTC,3.00,2.50,405.0,54.0,%g,%g,%g,%g,%g,%g\n" qb_0_b300_g250 qb_vdd_b300_g250 q_0_b300_g250 q_vdd_b300_g250 trip_r_b300_g250 trip_l_b300_g250)
+\o ###VTC,3.00,2.50,405.0,54.0,1.09962,0.101872,1.09962,0.101872,0.373274,0.373274
+\t t
+\p > 
+\i ;; === Export full VTC for butterfly plots ===
+\i ocnPrint(?output "./vtc_b133_g150.csv" ?numberNotation 'scientific v("QB_b133_g150") v("Q_b133_g150"))
+\t t
+\p > 
+\i ocnPrint(?output "./vtc_b200_g150.csv" ?numberNotation 'scientific v("QB_b200_g150") v("Q_b200_g150"))
+\t t
+\p > 
+\i ocnPrint(?output "./vtc_b150_g150.csv" ?numberNotation 'scientific v("QB_b150_g150") v("Q_b150_g150"))
+\t t
+\p > 
+\i ocnPrint(?output "./vtc_b100_g100.csv" ?numberNotation 'scientific v("QB_b100_g100") v("Q_b100_g100"))
+\t t
+\p > 
+\i exit()
+\o 
+\# Lic Summary:
+\# [22:36:59.013074] Cdslmd servers: spyrock
+\# [22:36:59.013099] Feature usage summary:
+\# [22:36:59.013099] 111
+\# [22:36:59.013099] Virtuoso_ADE_Explorer
+\# Memory report: on exit            672 MB, process size 2,476 MB at UTC 2026.04.02 02:36:59.013
+\# Memory report: peak usage         672 MB, process size 2,476 MB
